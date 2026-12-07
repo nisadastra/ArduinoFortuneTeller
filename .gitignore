@@ -1,0 +1,19 @@
+# Arduino / build artifacts
+build/
+*.hex
+*.elf
+*.bin
+*.map
+*.d
+*.o
+*.a
+
+# Original spreadsheets kept locally (legacy encoding artifacts)
+data/source/
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
