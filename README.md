@@ -1,17 +1,17 @@
 # ACM Fortune Teller 🎲
 
-Arduino Uno ile yapılmış küçük bir festival projesi: butona bastığında 16x2 LCD ekranda rastgele **Türkçe + İngilizce fal** gösteriyor.
+Arduino Uno ile geliştirilmiş küçük bir festival projesidir: butona basıldığında 16x2 LCD ekranda rastgele **Türkçe + İngilizce fal** gösterir.
 
 ![LCD önizleme](images/lcd-preview.svg)
 
 ## Özellikler
 
-- **29 Türkçe + 29 İngilizce** fal; ikisi aynı indeksten gösterilir
-- Butonla tetikleme ve 1 saniyelik `Loading... / fortune.exe` ekranı
-- Türkçe fal 5 saniye, İngilizce fal 5 saniye
-- Fallar HD44780 LCD'de görünecek şekilde ASCII ve en fazla 32 karakter
-- Fallar **PROGMEM** ile flash'ta tutulur; Uno'nun 2 KB SRAM'i korunur
-- Kolayca değiştirilebilir: fal listesi, süreler, LCD adresi
+- **29 Türkçe + 29 İngilizce** fal bulunur; iki dil aynı indeksten gösterilir.
+- Butonla tetikleme ve 1 saniyelik `Loading... / fortune.exe` ekranı vardır.
+- Türkçe fal 5 saniye, İngilizce fal 5 saniye gösterilir.
+- Fallar HD44780 LCD'de görünecek şekilde ASCII karakterlerle ve en fazla 32 karakter olacak biçimde hazırlanmıştır.
+- Fallar **PROGMEM** ile flash'ta tutulur; Uno'nun 2 KB SRAM'i korunur.
+- Fal listesi, süreler ve LCD adresi kolayca değiştirilebilir.
 
 ## Malzemeler
 
@@ -39,19 +39,19 @@ Arduino Uno ile yapılmış küçük bir festival projesi: butona bastığında 
 | 2. bacak | `D2` |
 | `D2` | 10 kΩ üzerinden `GND` |
 
-> Buton basılı değilken `D2 = LOW`, basılıyken `HIGH` okunur. Kod bu kablolamaya göre yazıldı; `INPUT_PULLUP` kullanacaksan buton mantığını ters çevirmen gerekir.
+> Buton basılı değilken `D2 = LOW`, basılıyken `HIGH` okunur. Kod bu kablolamaya göre yazılmıştır; `INPUT_PULLUP` kullanacaksanız buton mantığını ters çevirmeniz gerekir.
 
-Ayrıntılı açıklama: [docs/wiring.md](docs/wiring.md)
+Ayrıntılı açıklama için [docs/wiring.md](docs/wiring.md) dosyasına bakabilirsiniz.
 
 ![Bağlantı şeması](docs/wiring.svg)
 
 ## Kurulum
 
-1. [Arduino IDE](https://www.arduino.cc/en/software)'yi kur.
-2. **Library Manager**'dan `LiquidCrystal I2C` kütüphanesini kur (Frank de Brabander).
-3. `arduino/fortune/fortune.ino` dosyasını aç.
-4. Board olarak **Arduino Uno**, doğru portu seç.
-5. **Upload** et.
+1. [Arduino IDE](https://www.arduino.cc/en/software)'yi kurun.
+2. **Library Manager**'dan `LiquidCrystal I2C` kütüphanesini kurun (Frank de Brabander).
+3. `arduino/fortune/fortune.ino` dosyasını açın.
+4. Board olarak **Arduino Uno** ve doğru portu seçin.
+5. **Upload** edin.
 
 Kütüphane veya çekirdek sürümü:
 
@@ -62,10 +62,10 @@ LiquidCrystal I2C 1.1.2
 
 ## Kullanım
 
-1. Arduino'yu USB ile bağla.
-2. Ekranda `ACM FORTUNE / Click Button :)` yazısını gör.
-3. Butona bas.
-4. `Loading... / fortune.exe` → Türkçe fal → İngilizce fal → tekrar bekleme ekranı.
+1. Arduino'yu USB ile bağlayın.
+2. Ekranda `ACM FORTUNE / Click Button :)` yazısı görünecektir.
+3. Butona basın.
+4. `Loading... / fortune.exe`, Türkçe fal ve İngilizce fal ekranlarını sırasıyla izleyin.
 
 ## Nasıl Çalışır?
 
@@ -89,9 +89,9 @@ SRAM :   314 bayt (%15)
 | [`data/fortunes.csv`](data/fortunes.csv) | Koddaki 29 Türkçe/İngilizce çift; `fal_tr`, LCD için ASCII `fal_tr_lcd`, `fal_en` |
 | [`data/fortunes_full.csv`](data/fortunes_full.csv) | 59 falden oluşan tam içerik havuzu (Türkçe + İngilizce) |
 
-CSV dosyaları UTF-8 (BOM'lu) olarak kaydedildi; Excel'de Türkçe karakterler bozulmadan açılır. Orijinal `.xlsx` dosyaları eski encoding bozuklukları içerdiği için repoya dahil edilmedi; temizlenmiş halleri CSV olarak `data/` altında.
+CSV dosyaları UTF-8 (BOM'lu) olarak kaydedilmiştir; Excel'de Türkçe karakterler bozulmadan açılır. Orijinal `.xlsx` dosyaları eski encoding bozuklukları içerdiği için repoya dahil edilmemiştir; temizlenmiş hâlleri CSV olarak `data/` altında sunulmaktadır.
 
-Koddaki listeyi değiştirirsen iki dilin **aynı uzunlukta** olduğundan emin ol; `static_assert` bunu derleme sırasında kontrol eder.
+Koddaki listeyi değiştirirseniz iki dilin **aynı uzunlukta** olduğundan emin olun; `static_assert` bunu derleme sırasında kontrol eder.
 
 ## Proje Yapısı
 
@@ -118,15 +118,15 @@ Koddaki listeyi değiştirirsen iki dilin **aynı uzunlukta** olduğundan emin o
 
 | Sorun | Çözüm |
 |---|---|
-| Ekran tamamen boş | I2C adresini `0x27` yerine `0x3F` dene; kontrast potunu çevir; SDA/SCL bağlantısını kontrol et |
-| Ekranda kare/bozuk karakterler | I2C adresi veya kablo teması yanlış olabilir |
-| Buton kendi kendine basıyor | 10 kΩ pull-down direnci ve `D2–GND` bağlantısını kontrol et |
-| Yükleme hatası | Doğru board/port seçildiğinden emin ol; USB kablosunu değiştir |
+| Ekran tamamen boş | I2C adresi olarak `0x3F`'i deneyin; kontrast potunu çevirin; SDA/SCL bağlantısını kontrol edin |
+| Ekranda kare/bozuk karakterler | I2C adresi veya kablo teması yanlış olabilir; bağlantıları yeniden kontrol edin |
+| Buton kendi kendine basıyor | 10 kΩ pull-down direncini ve `D2–GND` bağlantısını kontrol edin |
+| Yükleme hatası | Doğru board ve port seçildiğinden emin olun; USB kablosunu değiştirin |
 | Aynı fal tekrar ediyor gibi | Tohum `A0` gürültüsünden gelir; açılışta farklı gürültü yeterli olur |
 
 ## Lisans
 
-MIT License — ayrıntılar için [LICENSE](LICENSE).
+MIT License — ayrıntılar için [LICENSE](LICENSE) dosyasına bakabilirsiniz.
 
 ---
 

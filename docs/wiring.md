@@ -18,7 +18,7 @@
 | `SDA` | `A4` | I2C veri hattı |
 | `SCL` | `A5` | I2C saat hattı |
 
-LCD'nin arkasındaki I2C backpack üzerinde genellikle bir kontrast potansiyometresi bulunur. Ekran boşsa önce bu potu çevir, sonra adresi kontrol et.
+LCD'nin arkasındaki I2C backpack üzerinde genellikle bir kontrast potansiyometresi bulunur. Ekran boşsa önce bu potu çevirin, ardından adresi kontrol edin.
 
 ## Buton bağlantısı
 
@@ -47,14 +47,14 @@ Kod varsayılan olarak `0x27` adresini kullanır:
 LiquidCrystal_I2C lcd(0x27, 16, 2);
 ```
 
-Ekran çalışmazsa `0x27` yerine `0x3F` dene. Arduino IDE'de **File → Examples → Wire → i2c_scanner** ile de adresi tarayabilirsin.
+Ekran çalışmazsa `0x27` yerine `0x3F` adresini deneyin. Arduino IDE'de **File → Examples → Wire → i2c_scanner** örneğiyle de adresi tarayabilirsiniz.
 
 ## Kütüphane
 
-Arduino IDE → **Tools → Manage Libraries** → `LiquidCrystal I2C` (Frank de Brabander) kur.
+Arduino IDE → **Tools → Manage Libraries** yolundan `LiquidCrystal I2C` (Frank de Brabander) kütüphanesini kurun.
 
 ## Notlar
 
 - LCD arka ışığı ve modül yaklaşık 20–30 mA çeker; Uno'nun `5V` pininden beslemek yeterlidir.
-- SDA/SCL kablolarını kısa tut; uzun ve gevşek kablolar bozuk karakterlere yol açabilir.
-- Buton için harici pull-down kullanılıyor; `INPUT_PULLUP` ile kurulum yapacaksan kodu da buna göre değiştirmelisin.
+- SDA/SCL kablolarını kısa tutun; uzun ve gevşek kablolar bozuk karakterlere yol açabilir.
+- Buton için harici pull-down kullanılmaktadır; `INPUT_PULLUP` ile kurulum yapacaksanız kodu da buna göre değiştirmeniz gerekir.
